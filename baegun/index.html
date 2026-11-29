@@ -4538,6 +4538,25 @@ const VIEW_DIR = (() => {
   if (L < 1e-3) { dx = 0.92; dz = -0.4; } else { dx /= L; dz /= L; }
   return new THREE.Vector3(dx, 0, dz);
 })();
+// phones held upright: pull the camera back (or in) until every campus building sits between the title bar and the tool dock
+function fitPortrait(target, elev, dist0) {
+  const pts = [];
+  for (const b of B) if (b.campus) for (const [x, z] of b.o) { pts.push(new THREE.Vector3(x, b.g, z), new THREE.Vector3(x, b.g + b.h, z)); }
+  const cam = camera.clone(), v = new THREE.Vector3();
+  const dockH = (document.querySelector('.dock') || {}).offsetHeight || 150, H = stage.clientHeight || 800;
+  const yLo = -1 + 2 * (dockH + 34) / H, yHi = 1 - 2 * 92 / H, xLim = 0.95;
+  const at = (dist) => target.clone().addScaledVector(VIEW_DIR, dist * Math.cos(elev)).add(new THREE.Vector3(0, dist * Math.sin(elev), 0));
+  const fits = (dist) => {
+    cam.position.copy(at(dist)); cam.lookAt(target); cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
+    for (const p of pts) { v.copy(p).project(cam); if (v.z > 1 || Math.abs(v.x) > xLim || v.y < yLo || v.y > yHi) return false; }
+    return true;
+  };
+  if (!pts.length) return at(dist0);
+  let lo = 0.2 * FB.diag, hi = 3 * FB.diag;
+  if (!fits(hi)) return at(dist0);
+  for (let i = 0; i < 24; i++) { const mid = (lo + hi) / 2; if (fits(mid)) hi = mid; else lo = mid; }
+  return at(hi * 1.02);
+}
 function homeView(instant = false) {
   const aspect = stage.clientWidth > 0 && stage.clientHeight > 0 ? stage.clientWidth / stage.clientHeight : 0.5;   // no size yet: frame as a phone
   const portrait = aspect < 1;
@@ -4547,7 +4566,8 @@ function homeView(instant = false) {
   const target = new THREE.Vector3(FB.cx, centerY() - 5, FB.cz);
   if (stage.clientWidth > 720) target.add(new THREE.Vector3(-VIEW_DIR.z, 0, VIEW_DIR.x).multiplyScalar(0.1 * FB.diag));
   if (portrait) target.addScaledVector(VIEW_DIR, 0.06 * FB.diag);
-  const pos = target.clone().addScaledVector(VIEW_DIR, dist * Math.cos(elev)).add(new THREE.Vector3(0, dist * Math.sin(elev), 0));
+  let pos = target.clone().addScaledVector(VIEW_DIR, dist * Math.cos(elev)).add(new THREE.Vector3(0, dist * Math.sin(elev), 0));
+  if (portrait && stage.clientWidth > 0) pos = fitPortrait(target, elev, dist);
   if (instant) { controls.target.copy(target); camera.position.copy(pos); controls.update(); } else flyTo(target, pos);
 }
 function topView() {
