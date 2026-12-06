@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SMASH 의왕 중학교</title>
+<title>SMASH 의왕</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
 <style>
@@ -22,7 +22,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex San
 h1{font:400 clamp(36px,6vw,56px)/1.05 Bungee,sans-serif;margin:0 0 10px;text-wrap:balance}
 h1 span{color:var(--hot)}
 .lead{color:var(--sub);margin:0;max-width:62ch}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px);margin-top:clamp(24px,3vw,40px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(16px,2.5vw,28px);margin-top:clamp(24px,3vw,40px)}
 @media(max-width:700px){.grid{grid-template-columns:minmax(0,1fr)}}
 a.stage{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .18s,box-shadow .18s}
 a.stage:hover,a.stage:focus-visible{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.25);outline:none;border-color:var(--hot)}
@@ -39,8 +39,8 @@ a.stage img{display:block;width:100%;aspect-ratio:16/7.5;object-fit:cover;backgr
 </head>
 <body>
 <main class="band">
-  <h1>SMASH <span>의왕</span> 중학교</h1>
-  <p class="lead">우리 학교를 3D로 부수는 스트레스 해소 게임. 학교를 골라서 시작해.</p>
+  <h1>SMASH <span>의왕</span></h1>
+  <p class="lead">우리 동네를 3D로 부수는 스트레스 해소 게임. 맵을 골라서 시작해.</p>
   <div class="grid">
     <a class="stage" href="baegun/index.html">
       <img src="baegun.jpg" alt="게임 속 백운중학교: 적벽돌 교실동과 청록색 유리 계단실, 운동장 캐노피">
@@ -58,8 +58,16 @@ a.stage img{display:block;width:100%;aspect-ratio:16/7.5;object-fit:cover;backgr
         <span class="go">PLAY</span>
       </div>
     </a>
+    <a class="stage" href="jtd/index.html">
+      <img src="jtd.jpg" alt="게임 속 포일동 학원가: 스마일타워와 포일메디컬센터 외벽에 상호 간판들">
+      <div class="meta">
+        <h2>포일 학원가</h2>
+        <p>의왕시 포일동 · JTD수학과학학원(스마일타워)과 반경 500m 상권, 실제 상호 간판 370여 개. 부수면 무너진 학원·가게 이름이 떠요</p>
+        <span class="go">PLAY</span>
+      </div>
+    </a>
   </div>
-  <p class="foot">학교와 관계없는 비공식 패러디 게임이에요. 원작: SMASH 대학교 (<a href="https://x.com/Hong_Iron_DEV">@Hong_Iron_DEV</a>), 원작자 허락을 받고 만든 지인 공유용 버전입니다. 건물 모양은 위성사진·카카오맵·학교 홈페이지 자료를 보고 직접 그렸어요.</p>
+  <p class="foot">학교·학원·가게와 관계없는 비공식 패러디 게임이에요. 원작: SMASH 대학교 (<a href="https://x.com/Hong_Iron_DEV">@Hong_Iron_DEV</a>), 원작자 허락을 받고 만든 지인 공유용 버전입니다. 건물 모양은 위성사진·카카오맵·학교 홈페이지 자료를 보고 직접 그렸고, 학원가 간판은 카카오맵 상가 정보의 상호와 색만 옮겼어요(로고 없음).</p>
 </main>
 </body>
 </html>
